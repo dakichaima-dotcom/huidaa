@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  background: #0f1115;
+  color: white;
+  font-family: system-ui;
+  text-align: center;
+}
+
+#game {
+  width: 320px;
+  height: 220px;
+  margin: 20px auto;
+  background: #1a1d24;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* SVG personajes */
+.char {
+  position: absolute;
+  width: 40px;
+  height: 60px;
+}
+
+/* puerta */
+#door {
+  position: absolute;
+  width: 30px;
+  height: 50px;
+  background: linear-gradient(#4dff88, #2ecc71);
+  border-radius: 6px;
+  top: 80px;
+  left: 270px;
+}
+
+button {
+  padding: 10px;
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🚪 CHAIMA CHASE</h2>
+<p id="level">Nivel 1</p>
+
+<div id="game">
+
+<!-- Diego -->
+<svg id="diego" class="char" viewBox="0 0 40 60">
+  <circle cx="20" cy="10" r="8" fill="#ff4d4d"/>
+  <line x1="20" y1="18" x2="20" y2="40" stroke="#ff4d4d" stroke-width="3"/>
+  <line x1="20" y1="25" x2="10" y2="35" stroke="#ff4d4d" stroke-width="3"/>
+  <line x1="20" y1="25" x2="30" y2="35" stroke="#ff4d4d" stroke-width="3"/>
+  <line x1="20" y1="40" x2="12" y2="55" stroke="#ff4d4d" stroke-width="3"/>
+  <line x1="20" y1="40" x2="28" y2="55" stroke="#ff4d4d" stroke-width="3"/>
+</svg>
+
+<!-- Chaima -->
+<svg id="chaima" class="char" viewBox="0 0 40 60">
+  <circle cx="20" cy="10" r="8" fill="#4da6ff"/>
+  <line x1="20" y1="18" x2="20" y2="40" stroke="#4da6ff" stroke-width="3"/>
+  <line x1="20" y1="25" x2="10" y2="35" stroke="#4da6ff" stroke-width="3"/>
+  <line x1="20" y1="25" x2="30" y2="35" stroke="#4da6ff" stroke-width="3"/>
+  <line x1="20" y1="40" x2="12" y2="55" stroke="#4da6ff" stroke-width="3"/>
+  <line x1="20" y1="40" x2="28" y2="55" stroke="#4da6ff" stroke-width="3"/>
+</svg>
+
+<div id="door"></div>
+
+</div>
+
+<button onclick="move()">🏃 Huir</button>
+
+<p id="msg"></p>
+
+<script>
+
+let level = 1;
+let diegoX = 20;
+let chaimaX = 260;
+
+const diego = document.getElementById("diego");
+const chaima = document.getElementById("chaima");
+
+function reset(){
+  diegoX = 20;
+  chaimaX = 260;
+  update();
+}
+
+function update(){
+  diego.style.left = diegoX + "px";
+  diego.style.top = "80px";
+
+  chaima.style.left = chaimaX + "px";
+  chaima.style.top = "80px";
+}
+
+function move(){
+
+  if(level === 1){
+    diegoX += 12;
+    chaimaX -= 5;
+  }
+
+  if(level === 2){
+    diegoX += 10;
+    chaimaX -= 9;
+  }
+
+  if(level === 3){
+    diegoX += Math.random()*14;
+    chaimaX -= Math.random()*14;
+  }
+
+  update();
+  check();
+}
+
+function check(){
+
+  // atrapado
+  if(Math.abs(diegoX - chaimaX) < 20){
+    document.getElementById("msg").innerText =
+    "💀 Chaima te ha pillado";
+    return;
+  }
+
+  // llegar a la puerta
+  if(diegoX > 260 && level < 3){
+    level++;
+    document.getElementById("level").innerText = "Nivel " + level;
+    document.getElementById("msg").innerText =
+    "⚠️ Nivel más difícil… corre";
+    reset();
+  }
+
+  if(level === 3 && diegoX > 260){
+    document.getElementById("msg").innerText =
+    "🔥 ESCAPE LEGENDARIO";
+  }
+}
+
+update();
+
+</script>
+
+</body>
+</html>
